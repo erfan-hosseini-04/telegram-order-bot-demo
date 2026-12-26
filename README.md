@@ -1,5 +1,8 @@
 # Telegram Order Bot Demo
 
+![Telegram Order Bot Demo cover](cover-square.png)
+
+
 A clearly labeled demo project built with Python and SQLite. It shows a small, testable Telegram order flow for online businesses. This is a practice/demo project, not client work.
 
 ## Features
@@ -22,3 +25,8 @@ Never commit a bot token or other secret to Git.
 ## Custom builds
 
 Starter FAQ/menu bots, support/order flows with admin notifications and reports, and API/AI integrations can be scoped in writing before work starts. Communication is text-only and asynchronous.
+
+
+## License
+
+MIT
