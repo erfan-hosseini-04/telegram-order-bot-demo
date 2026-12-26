@@ -6,6 +6,25 @@ Customers place orders inside Telegram. The owner gets an instant notification, 
 
 ![Telegram Order Bot Demo cover](cover-square.png)
 
+## Live demo
+
+Try the combined live demo bot: https://t.me/erfan_bot_demo_bot — clearly labeled demo, fictional shop, no real orders or payments.
+
+## What a client version includes
+
+- Branded welcome, catalog/menu and guided order flow for your products
+- Instant admin alert for every order, order history and CSV/Excel export
+- Validation, duplicate protection and rate limits so junk orders do not flood you
+- Setup instructions and a short written handover; scope agreed before work starts
+
+| Package | Scope | Starting price |
+| --- | --- | --- |
+| Starter | FAQ/menu or simple order form, admin alert | 80 USDT |
+| Standard | Catalog/order flow, database, reports, CSV export | 220 USDT |
+| Premium | API/AI integration, custom workflow, integrations | 450 USDT |
+
+Final price and delivery time are confirmed in writing after scope. Milestone payment in USDT/USDC. Text-only, asynchronous communication.
+
 ## Try it
 
 | Send | What happens |
