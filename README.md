@@ -1,31 +1,63 @@
-# Telegram Order Bot Demo
+# Telegram Order Bot (demo)
+
+Customers place orders inside Telegram. The owner gets an instant notification, a totals report and a CSV export. Python + SQLite, no third-party packages.
+
+**This is a demo project, not client work and not a real shop.**
 
 ![Telegram Order Bot Demo cover](cover-square.png)
 
+## Try it
 
-A clearly labeled demo project built with Python and SQLite. It shows a small, testable Telegram order flow for online businesses. This is a practice/demo project, not client work.
+| Send | What happens |
+| --- | --- |
+| `/order Coffee mug \| 2 \| +14155550123` | Order saved, admin notified |
+| `/order Coffee mug \| zero \| 123` | Clear validation message |
+| `/myorders` | Your last 5 orders |
+| `/report` (admin) | Order and item totals |
+| `/export` (admin) | All orders as a CSV file |
 
-## Features
+## Built-in safeguards
 
-- Create an order with `/order product | quantity | phone`
-- Validate quantity and phone input
-- View recent orders with `/myorders`
-- Admin summary report with `/report`
-- No third-party Python packages required
+- Private chats only, per-user hourly order limit, input length limits
+- A redelivered Telegram update does not create a duplicate order
+- CSV export neutralizes spreadsheet formulas
+- A failed message is logged and does not stop the bot
+
+Not included: payments, product catalog, order statuses. Phone numbers are stored unencrypted, so set a retention policy before real use.
 
 ## Run locally
 
-1. Create a bot with BotFather and copy its token.
-2. Set `TELEGRAM_BOT_TOKEN` in your environment.
-3. Optionally set `ADMIN_CHAT_ID`.
-4. Run `python bot.py`.
+Create a bot with BotFather, then:
 
-Never commit a bot token or other secret to Git.
+```bash
+export TELEGRAM_BOT_TOKEN="your-token-here"
+export ADMIN_CHAT_ID="your-numeric-chat-id"   # optional
+python3 bot.py
+```
 
-## Custom builds
+The admin must send /start to the bot once, or Telegram will not deliver notifications.
 
-Starter FAQ/menu bots, support/order flows with admin notifications and reports, and API/AI integrations can be scoped in writing before work starts. Communication is text-only and asynchronous.
+## Deploy on a small VPS
 
+Needs Docker with the Compose plugin. The bot uses long polling, so it needs no domain, TLS certificate or open inbound port.
+
+```bash
+cp .env.example .env && chmod 600 .env   # then fill in the values
+docker compose up -d --build
+docker compose logs -f
+```
+
+Run only one instance per bot token. Data lives in the `data` volume; back it up if it matters. If a token leaks, revoke it in BotFather.
+
+## Tests
+
+```bash
+python3 -m unittest -v
+```
+
+## Hire / custom builds
+
+This is a demo, not client work. Custom bots are scoped in writing, including price in USDT/USDC and delivery time. Communication is text-only and asynchronous.
 
 ## License
 
